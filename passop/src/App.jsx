@@ -9,7 +9,7 @@ function App() {
 
     const getPasswords = async () => {
         try {
-            let req = await fetch("http://localhost:3000/")
+            let req = await fetch("https://passop-amnz.onrender.com")
             let passwords = await req.json()
             setPasswordArray(passwords)
         } catch (error) {
@@ -33,7 +33,7 @@ function App() {
             setPasswordArray([...passwordArray, { ...form, id: newId }])
 
             // Send to Backend
-            await fetch("http://localhost:3000/", {
+            await fetch("https://passop-amnz.onrender.com", {
                 method: "POST", 
                 headers: { "Content-Type": "application/json" }, 
                 body: JSON.stringify({ ...form, id: newId })
@@ -49,7 +49,7 @@ function App() {
     const deletePassword = async (id) => {
         if (confirm("Do you really want to delete this password?")) {
             setPasswordArray(passwordArray.filter(item => item.id !== id))
-            await fetch("http://localhost:3000/", {
+            await fetch("https://passop-amnz.onrender.com", {
                 method: "DELETE", 
                 headers: { "Content-Type": "application/json" }, 
                 body: JSON.stringify({ id }) 
